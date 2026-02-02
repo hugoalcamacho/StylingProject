@@ -1,4 +1,12 @@
 import { useState } from 'react';
+import { styled } from 'styled-components';
+
+const ControlContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  `
 
 export default function AuthInputs() {
   const [enteredEmail, setEnteredEmail] = useState('');
@@ -21,8 +29,8 @@ export default function AuthInputs() {
   const passwordNotValid = submitted && enteredPassword.trim().length < 6;
 
   return (
-    <div id="auth-inputs">
-      <div className="controls">
+    <div className='auth-inputs'>
+      <div className='controls'>
         <p>
           <label className={emailNotValid ? 'invalid' : undefined}>Email</label>
           <input
@@ -32,7 +40,7 @@ export default function AuthInputs() {
           />
         </p>
         <p>
-          <label className={emailNotValid ? 'invalid' : undefined}>Password</label>
+          <label className={passwordNotValid ? 'invalid' : undefined}>Password</label>
           <input
             type="password"
             className={passwordNotValid ? 'invalid' : undefined}
@@ -46,7 +54,7 @@ export default function AuthInputs() {
         <button type="button" className="text-button">
           Create a new account
         </button>
-        <button className='button' onClick={handleLogin}>Sign In</button>
+        <button className='px-4 py-2 font-semibold uppercase rounded text-stone-900 bg-amber-400 hover:bg-amber-500' onClick={handleLogin}>Sign In</button>
       </div>
     </div>
   );
